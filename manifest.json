@@ -2,7 +2,7 @@
   "id": "./",
   "name": "My Monthly Budget",
   "short_name": "My Budget",
-  "description": "My Monthly Budget v7.0 \u2014 Liquid Glass Edition",
+  "description": "My Monthly Budget v7.0.1 \u2014 Liquid Glass Edition",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

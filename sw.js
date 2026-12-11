@@ -2,7 +2,7 @@
 const EXPECTED='https://wilsonchingit.github.io/my-monthly-budget/';
 const SCOPE=self.registration.scope;
 const PREFIX='my-budget-70-production-'+SCOPE+'-';
-const CACHE=PREFIX+'1';
+const CACHE=PREFIX+'3';
 const ASSETS=['index.html','manifest.json','icon-192.png','icon-512.png'].map(p=>new URL(p,SCOPE).href);
 self.addEventListener('install',event=>{event.waitUntil((async()=>{if(SCOPE!==EXPECTED)throw Error('Production scope mismatch');const cache=await caches.open(CACHE);await cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting()})())});
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{if(SCOPE!==EXPECTED)throw Error('Production scope mismatch');for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==CACHE)await caches.delete(key);await self.clients.claim()})())});
