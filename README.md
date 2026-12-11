@@ -1,6 +1,22 @@
-# My Monthly Budget 6.1
-Deploy all files, including `.nojekyll`, to a dedicated GitHub repository root. Settings → Pages → Deploy from a branch → main → /(root) → Save. Use the HTTPS URL shown in Pages after successful deployment. No build or dependencies required.
+# My Monthly Budget v7.0 — Liquid Glass Edition
 
-Open on any modern browser. Android Chrome: menu → Add to home screen → Install. Windows Chrome/Edge: install via browser menu. Mac Safari (Sonoma or later): File → Add to Dock. iOS/iPadOS Safari: Share → Add to Home Screen; enable Open as Web App if offered. Offline access requires successful first online load. Installation depends on browser/OS support.
+**REVIEW CANDIDATE. Do not deploy until explicit release approval.**
 
-Data stays in browser storage. No device sync. Export a backup and restore on another device to transfer data; restore replaces existing records. Do not upload personal backup JSON files to GitHub. Sample data is generic. Start blank in Budget setup for a fresh budget. This is not a native APK or App Store app.
+Source: accepted v6.2 QA Revision 3 hosted archive. Conditional personal-use release; QA-005 concurrent editing remains unresolved. Use only one active window (browser or installed app) for editing. Close all other instances before updating, restoring or exporting. Keep regular private JSON backups. Do not distribute broadly until conflict protection is resolved. Public Pages is not access-controlled.
+
+## Production configuration
+- Repository: `wilsonchingit/my-monthly-budget`, main/root. URL: https://wilsonchingit.github.io/my-monthly-budget/
+- Finance key: `my-budget-v61-prototype`; fallback `my-budget-v60-prototype` only if the primary key is absent. A malformed primary is preserved, not replaced with fallback. Schema 61; reads 60/61.
+- Preferences: `my-budget-ui-preferences`. No automatic QA import or sync.
+- Manifest id, start URL, scope: `./` (existing identity); same app name/short name. Icons from accepted QA3 archive.
+- Worker scope: production directory only. Cache namespace `my-budget-70-production-https://wilsonchingit.github.io/my-monthly-budget/-1`. Old v6.1 and QA caches deliberately retained; new worker reads only own cache.
+- New installations start blank; sample budget remains an explicit option. Wrong URL/local file does not read or write financial storage. Existing valid data is normalised in place; invalid raw data preserved. If storage cannot be read, writes and JSON restore are blocked until a successful reopen.
+
+## Before deployment
+1. Export fresh private v6.1 backups from every device/profile; retain previous backups, SHA-256 and financial baselines. Save exact v6.1 source/commit separately. Do not upload backups to GitHub.
+2. Review the accompanying verification report. Test migration and recovery with fictional data in an isolated environment before approving production deployment. This candidate is restricted to the production URL; do not deploy it to a QA repository as-is.
+3. Close all production tabs/PWAs on every device. After approval only, commit all seven files together to main/root. Preserve `.nojekyll`. Verify Pages Actions, then reopen one production instance online, confirm Version 7.0 and financial records. Never clear origin-wide storage or unregister/delete unrelated workers or caches.
+4. If data does not reconcile, stop editing and preserve raw data and pre-upgrade backups. Do not blindly restore or rollback while other windows are open. Source rollback alone may not reverse data normalisation. Rollback is not yet verified.
+
+## Known limitations
+No actual production upgrade, rollback, or real browser/PWA installation testing of this candidate has been completed. QA3 macOS regression, iPhone/iPad, formal accessibility and performance assessments remain incomplete. QA-005 may also affect backup export and mixed-version windows. Existing financial data is not encrypted by the app; privacy masking is display only. No bank connection, cloud sync or account. Never publish private JSON files.
