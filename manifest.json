@@ -2,7 +2,7 @@
   "id": "./",
   "name": "My Monthly Budget",
   "short_name": "My Budget",
-  "description": "My Monthly Budget V8 \u2014 Financial Insights Edition",
+  "description": "My Monthly Budget V8.1 \u2014 Currency Selection",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

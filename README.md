@@ -1,37 +1,30 @@
-# My Monthly Budget V8 — Financial Insights Edition
+# My Monthly Budget V8.1 — Currency Selection
 
-**Controlled personal-use production release — prepared for owner-authorised deployment.**
-Do not upload or commit before the owner approves the release preparation and safeguards.
+**Controlled personal-use production release.** Prepared for the owner's separate deployment approval; do not upload before safeguards are confirmed.
 
 ## Release baseline
-- Previous production: V7.2 R2, commit eea4259c7da4b8e77e1169ccae8cc202095011dd.
-- Approved isolated UAT: RC1, test commit 72e69139ff8838499aeb3b021588ce8f6cd21f52; six consolidated checks passed per owner's confirmation on 21 December 2026. All six substantive files match RC1; the test .nojekyll contains a harmless newline.
-- Approved Insights code is byte-identical to RC1. Production-specific changes restore the original URL guard, finance/legacy/appearance storage keys, PWA identity, and production worker cache namespace (revision **6**); version labels/backup filename and README updated. No test records in this package.
+- Previous production: V8.0 — Financial Insights Edition, commit 9f62b78f030de633a0e59f949db5cab68a6db0b3. All seven archived V8 files matched the production commit in read-only verification.
+- Owner accepted the isolated V8.1 RC1 implementation and confirmed all three simplified UAT checks passed on 21 December 2026. The isolated repository was not accessible to the assistant's GitHub connector (404); deployed source and physical device results are owner-confirmed, not independently verified. This package is converted from the exact saved, owner-approved RC1 ZIP.
+- Approved currency feature and Insights code are unchanged from RC1. Production URL guard, existing finance/legacy/appearance keys, PWA identity and worker prefix restored. Cache revision advanced from 6 to 7. No fictional backup or test namespace is included.
 
 ## What's new
-- Collapsed-by-default Financial Alerts at the top; six primary financial KPIs.
-- Interactive spending donut, budget progress bars, monthly expense/savings bars, cumulative savings trend, and outstanding bank/card commitment breakdown.
-- Inline drill-down, filters, historical periods/comparisons, persistent category colours, remembered section preferences, and exact-value exports (CSV, print/PDF through the browser, chart PNG).
-- Savings category designation; existing savings goals remain separate.
-- Existing Home, Budget, Activity, Settings, Quick Start, schema 61 and all three Liquid Glass themes with light/dark combinations retained.
-
-## Financial calculations
-All calculations use original recorded integer cents. Designated savings categories are excluded from ordinary expense totals, but their actual utilisation remains in total budget utilisation. Actual savings are recorded utilisation of designated savings categories, not additions from goals. Remaining cash = income − direct recorded purchases − bank repayments. Outstanding = recorded card purchases − repayments. Uncommitted = remaining cash − outstanding, so recorded debt is not counted twice. These are selected budget-month figures, not bank balances. Missing months are excluded; drafts, current and future records are qualified. Privacy mode hides new chart data and prevents Insights export until privacy mode is disabled.
-
-## Compatibility
-- Production URL: https://wilsonchingit.github.io/my-monthly-budget/
-- Finance storage: my-budget-v61-prototype (primary), my-budget-v60-prototype (fallback only if primary absent); schema 61, reads 60/61.
-- Appearance preference key: my-budget-ui-preferences. Setup/profile values retain their existing keys. V8 Insights adds my-budget-ui-preferences-insights-v8. No finance JSON schema migration.
-- Manifest id/start_url/scope, display name, icons and other identity fields preserved.
-- Savings designation, category colours and layout preferences are local UI preferences, not financial backup data. Configure savings categories on each production device/profile after deployment. Nothing is copied from the UAT environment.
+- Settings → Currency: searchable catalogue of 56 currencies, by name, code or symbol. Select, apply and confirm. MYR is the default.
+- Currency-aware Home, Budget, Activity, Insights, Savings Goals, guided setup, editors, alerts, charts and historical/report exports. CSV and PNG file names and report contents identify the selected ISO currency. JSON backup filenames include currency code.
+- Currency changes are display-only. No exchange rates, conversion, monetary rescaling, cloud synchronisation or schema change.
+- Existing integer-cent financial data and schema 61 (compatible with 60/61) retained. Currencies with three normal decimal places are outside scope; existing fractions are displayed even for whole-unit currencies. The existing input/storage model allows two decimals.
+- Currency is a local preference stored under my-budget-ui-preferences-currency-v81; original theme and Insights preferences are unchanged. Currency is not contained in financial JSON backups. Set the correct denomination independently on every device/profile before restoring financial records. Changing appearance does not reset the currency.
 
 ## Controlled deployment
-1. Export fresh PRIVATE V7.2 R2 JSON backups from every production device/profile. Save separately and verify these are non-empty valid backups; do not attach/upload them to GitHub. Keep exact V7.2 R2 recovery source separately.
-2. Stop all edits and close every production browser tab and installed PWA. Existing QA-005 (concurrent editing outside onboarding) remains unresolved.
-3. The owner should update only four files in the existing production repository main branch: index.html, manifest.json, sw.js, README.md. Retain the exact existing .nojekyll, icon-192.png and icon-512.png. Do not upload ZIP, UAT sample, working files, or financial records.
-4. Wait for successful GitHub Pages deployment; reopen each existing production application one device at a time. Do not clear storage, uninstall, or restore a backup unless deliberate recovery is required.
-5. Verify V8 identity, existing records/financial values and backup capability; designate savings categories separately on each device, then verify Insights and installed PWA/offline operation.
-6. If unexpected discrepancies appear, stop editing, preserve evidence and privately retain backups. Source rollback alone is not verified data rollback. Consult recovery instructions rather than overwriting or deleting financial storage.
+1. Export fresh PRIVATE V8.0 JSON financial backups from each production device/profile. Retain them separately and verify contents privately. Do not upload financial backups to GitHub. Retain the exact V8.0 source recovery archive.
+2. Close all production windows after saving existing edits. The inherited QA-005 concurrent-editing risk remains unresolved.
+3. The owner updates only four files in the existing production repository main branch: index.html, manifest.json, sw.js, README.md. Keep .nojekyll, icon-192.png and icon-512.png unchanged.
+4. Wait for successful Pages deployment. Reopen the existing installed PWA on Windows and Android; do not uninstall or clear storage.
+5. Verify V8.1, default MYR (unless deliberately selected), existing records and original numeric totals. Check selected currency persists and works offline. Export fresh private V8.1 backups. When using existing MYR-denominated records, normally keep MYR; changing the currency label does not convert their denomination.
+6. If any unexpected change appears, stop editing, preserve evidence, and retain private backups. Source rollback alone does not establish data recovery. Do not blindly restore data or delete storage.
 
-## Accepted limitations
-Owner accepted simplified UAT (six checks, Windows/Android) using fictional data. 71 production source/logic and 9 simulated service-worker checks passed; not live production or physical-device verification. Additional environments, full accessibility/performance and full rollback testing are deferred. Records remain local to the device/profile and are not encrypted by the app; privacy masking is not encryption. Guided setup requires Web Locks. No external analytics or cloud sync added. No production changes were made by the assistant in preparing this package.
+## Compatibility and limitations
+- Production site: https://wilsonchingit.github.io/my-monthly-budget/
+- Original primary/legacy finance storage keys, appearance, setup/profile and Insights preferences retained.
+- PWA manifest identity fields unchanged; cache revision 7 only updates production-scoped assets.
+- 107 focused source/logic/simulated DOM and canvas checks and 9 simulated production-worker checks passed. This is not a live browser or upgrade test. Three UAT checks were passed per owner confirmation. Production post-deployment checks remain pending.
+- QA-005, additional platforms, formal accessibility/performance and full rollback remain accepted limitations. Privacy mode is masking, not encryption. Data stays on the browser/profile. The assistant has not modified the production repository.
