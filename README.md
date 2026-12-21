@@ -1,19 +1,37 @@
-# My Monthly Budget v7.2 — Category Balance Enhancement (Revision 2)
+# My Monthly Budget V8 — Financial Insights Edition
 
-Production release candidate. Do not upload or commit until the owner authorises deployment.
+**Controlled personal-use production release — prepared for owner-authorised deployment.**
+Do not upload or commit before the owner approves the release preparation and safeguards.
+
+## Release baseline
+- Previous production: V7.2 R2, commit eea4259c7da4b8e77e1169ccae8cc202095011dd.
+- Approved isolated UAT: RC1, test commit 72e69139ff8838499aeb3b021588ce8f6cd21f52; six consolidated checks passed per owner's confirmation on 21 December 2026. All six substantive files match RC1; the test .nojekyll contains a harmless newline.
+- Approved Insights code is byte-identical to RC1. Production-specific changes restore the original URL guard, finance/legacy/appearance storage keys, PWA identity, and production worker cache namespace (revision **6**); version labels/backup filename and README updated. No test records in this package.
 
 ## What's new
-- Home > Budget categories: three aligned metrics for Planned, Utilised and Remaining. Category name above; progress bar below; theme-aware dividers.
-- Remaining equals planned allocation less actual utilisation (integer cents). Over budget displays an absolute excess and danger colour. Bank repayments do not change the balance. Privacy mode masks all three numeric values and suppresses over-budget styling; proportional progress bars remain visible.
-- The v7.1 Quick Start wizard, existing-user bypass, six theme combinations, financial calculations, validation, draft behaviour and persistence remain unchanged.
+- Collapsed-by-default Financial Alerts at the top; six primary financial KPIs.
+- Interactive spending donut, budget progress bars, monthly expense/savings bars, cumulative savings trend, and outstanding bank/card commitment breakdown.
+- Inline drill-down, filters, historical periods/comparisons, persistent category colours, remembered section preferences, and exact-value exports (CSV, print/PDF through the browser, chart PNG).
+- Savings category designation; existing savings goals remain separate.
+- Existing Home, Budget, Activity, Settings, Quick Start, schema 61 and all three Liquid Glass themes with light/dark combinations retained.
 
-## Compatibility and deployment
-- Same production URL: https://wilsonchingit.github.io/my-monthly-budget/
-- Finance keys: my-budget-v61-prototype (primary); my-budget-v60-prototype (fallback only when primary absent). Schema 61; reads 60/61. Appearance key: my-budget-ui-preferences. Guided setup/profile keys retained.
-- Manifest identity, scope, start URL, name, short name and icons unchanged; description updated. Production-only worker, same production cache prefix, revision 5.
-- Seven files at repository root. Upload only the four changed extracted files: index.html, manifest.json, sw.js and README.md. Retain both icons and .nojekyll. Do not upload ZIPs, preview HTML or private backups.
-- Before committing: export fresh private JSON backups from every production dataset and retain the exact v7.1 recovery archive (commit 9a5718726eeba591a273d1f4c9c6dfb0203218ed). Close all production tabs/PWAs; stop editing. Commit the four changed files together, wait for Pages deployment, then reopen one instance at a time. Verify version, financial records, new category balances and offline operation.
-- If anything differs unexpectedly, stop editing and preserve evidence. Do not clear browser storage or uninstall. Source rollback alone is not a verified data rollback.
+## Financial calculations
+All calculations use original recorded integer cents. Designated savings categories are excluded from ordinary expense totals, but their actual utilisation remains in total budget utilisation. Actual savings are recorded utilisation of designated savings categories, not additions from goals. Remaining cash = income − direct recorded purchases − bank repayments. Outstanding = recorded card purchases − repayments. Uncommitted = remaining cash − outstanding, so recorded debt is not counted twice. These are selected budget-month figures, not bank balances. Missing months are excluded; drafts, current and future records are qualified. Privacy mode hides new chart data and prevents Insights export until privacy mode is disabled.
 
-## Scope and limitations
-Controlled personal-use release. QA-005 concurrent editing outside onboarding remains unresolved; use one editing window at a time and keep regular private JSON backups. Six other production environments, formal accessibility, performance and full rollback testing remain deferred. Guided setup requires Web Locks. App stores records locally, not encrypted by the app; no cloud sync.
+## Compatibility
+- Production URL: https://wilsonchingit.github.io/my-monthly-budget/
+- Finance storage: my-budget-v61-prototype (primary), my-budget-v60-prototype (fallback only if primary absent); schema 61, reads 60/61.
+- Appearance preference key: my-budget-ui-preferences. Setup/profile values retain their existing keys. V8 Insights adds my-budget-ui-preferences-insights-v8. No finance JSON schema migration.
+- Manifest id/start_url/scope, display name, icons and other identity fields preserved.
+- Savings designation, category colours and layout preferences are local UI preferences, not financial backup data. Configure savings categories on each production device/profile after deployment. Nothing is copied from the UAT environment.
+
+## Controlled deployment
+1. Export fresh PRIVATE V7.2 R2 JSON backups from every production device/profile. Save separately and verify these are non-empty valid backups; do not attach/upload them to GitHub. Keep exact V7.2 R2 recovery source separately.
+2. Stop all edits and close every production browser tab and installed PWA. Existing QA-005 (concurrent editing outside onboarding) remains unresolved.
+3. The owner should update only four files in the existing production repository main branch: index.html, manifest.json, sw.js, README.md. Retain the exact existing .nojekyll, icon-192.png and icon-512.png. Do not upload ZIP, UAT sample, working files, or financial records.
+4. Wait for successful GitHub Pages deployment; reopen each existing production application one device at a time. Do not clear storage, uninstall, or restore a backup unless deliberate recovery is required.
+5. Verify V8 identity, existing records/financial values and backup capability; designate savings categories separately on each device, then verify Insights and installed PWA/offline operation.
+6. If unexpected discrepancies appear, stop editing, preserve evidence and privately retain backups. Source rollback alone is not verified data rollback. Consult recovery instructions rather than overwriting or deleting financial storage.
+
+## Accepted limitations
+Owner accepted simplified UAT (six checks, Windows/Android) using fictional data. 71 production source/logic and 9 simulated service-worker checks passed; not live production or physical-device verification. Additional environments, full accessibility/performance and full rollback testing are deferred. Records remain local to the device/profile and are not encrypted by the app; privacy masking is not encryption. Guided setup requires Web Locks. No external analytics or cloud sync added. No production changes were made by the assistant in preparing this package.
