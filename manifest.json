@@ -2,7 +2,7 @@
   "id": "./",
   "name": "My Monthly Budget",
   "short_name": "My Budget",
-  "description": "My Monthly Budget v7.1 \u2014 Quick Start Edition",
+  "description": "My Monthly Budget v7.2 \u2014 Category Balance Enhancement",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
